@@ -4,7 +4,7 @@ Instalador automatizado de **RustDesk** con configuración personalizada de serv
 
 | Sistema | Cómo |
 |---------|------|
-| Windows | [instalar_rustdesk.exe](https://github.com/marianocappucci/rustdesk-installer/releases/latest/download/instalar_rustdesk.exe) (abajo) |
+| Windows | [Un comando en PowerShell](#windows) o [instalar_rustdesk.exe](https://github.com/marianocappucci/rustdesk-installer/releases/latest/download/instalar_rustdesk.exe) |
 | Linux   | [Un comando en la terminal](#linux) |
 | macOS   | [Un comando en la Terminal](#macos) |
 
@@ -46,6 +46,15 @@ Las mismas opciones `--solo-config` y `--forzar` que en Linux.
 ---
 
 ## Windows
+
+En **PowerShell** (no hace falta abrirlo como administrador):
+
+```powershell
+irm https://compulibra.com.ar/soporte/windows.ps1 | iex
+```
+
+`install_windows.ps1` pide el permiso de Windows (UAC), se relanza elevado y corre el mismo instalador
+gráfico que el `.exe` (`install_gui.ps1`, bajado de `main`).
 
 ## Instalación Rápida
 
@@ -277,6 +286,7 @@ rustdesk-installer/
 ├── configure_rustdesk.ps1      # Para reconfigurar después
 ├── install_linux.sh            # Instalador para Linux (deb, rpm, Arch)
 ├── install_mac.sh              # Instalador para macOS (dmg)
+├── install_windows.ps1         # Arranque por PowerShell: eleva y corre install_gui.ps1
 ├── RustDesk.toml               # Archivo de configuración de ejemplo
 └── .gitignore                  # (será agregado)
 ```
