@@ -1,35 +1,62 @@
-# RustDesk Installer - Windows
+# RustDesk Installer - Windows, Linux y Mac
 
-Instalador automatizado para **RustDesk en Windows** con configuración personalizada de servidor (ID Server y Relay).
+Instalador automatizado de **RustDesk** con configuración personalizada de servidor (ID Server y Relay), para **Windows**, **Linux** y **macOS**.
 
-## Instalación Rápida
-
-### Opción 1: Descargar y ejecutar (RECOMENDADO)
-
-**[Descargar instalar_rustdesk.exe](https://github.com/marianocappucci/rustdesk-installer/releases/latest/download/instalar_rustdesk.exe)**
-
-**Pasos:**
-1. Descarga el archivo haciendo clic en el enlace de arriba
-2. Doble clic en `instalar_rustdesk.exe`
-3. Acepta la ventana de seguridad de Windows ("¿Permitir cambios?")
-4. Esperá 3-5 minutos mientras se instala
-5. ¡Listo! RustDesk queda instalado y configurado automáticamente
+| Sistema | Cómo |
+|---------|------|
+| Windows | [Un comando en PowerShell](#windows) |
+| Linux   | [Un comando en la terminal](#linux) |
+| macOS   | [Un comando en la Terminal](#macos) |
 
 ---
 
-### Opción 2: Comando PowerShell (alternativa)
+## Linux
 
-```powershell
-irm https://bit.ly/neuroflow_remoto | iex
+Ubuntu, Debian, Mint, Fedora, RHEL, openSUSE y Arch; x86_64 y aarch64. Abrí una terminal y pegá:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/marianocappucci/rustdesk-installer/main/install_linux.sh | sudo bash
 ```
 
-**Pasos:**
-1. Abre PowerShell como administrador (Windows + X)
-2. Copia el comando anterior
-3. Pégalo y presiona Enter
-4. Espera 3-5 minutos
+Pide tu contraseña, baja la última versión oficial de RustDesk, la instala con el gestor de paquetes
+del sistema, configura el servidor y muestra tu **ID de RustDesk**. Si RustDesk ya está al día, sólo
+configura el servidor.
 
-### Opción 3: Descarga y Ejecuta el Script
+- Sólo configurar, sin instalar: `curl -fsSL …/install_linux.sh | sudo bash -s -- --solo-config`
+- Reinstalar aunque esté al día: `… | sudo bash -s -- --forzar`
+- Con Wayland, para que te controlen sin aceptar cada vez, conviene entrar con «Ubuntu en Xorg».
+
+## macOS
+
+Apple Silicon e Intel. Abrí la **Terminal** (Aplicaciones → Utilidades) y pegá:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/marianocappucci/rustdesk-installer/main/install_mac.sh | sudo bash
+```
+
+Pide la contraseña del Mac, baja el `.dmg` oficial, copia RustDesk a Aplicaciones, configura el
+servidor, abre la app y muestra tu **ID**.
+
+**Un paso manual (macOS no deja automatizarlo):** el script abre *Ajustes del Sistema → Privacidad y
+seguridad*. Ahí activá RustDesk en **Grabación de pantalla** y en **Accesibilidad**. Si RustDesk ofrece
+instalar o habilitar su servicio, aceptalo.
+
+Las mismas opciones `--solo-config` y `--forzar` que en Linux.
+
+---
+
+## Windows
+
+En **PowerShell** (no hace falta abrirlo como administrador):
+
+```powershell
+irm https://compulibra.com.ar/soporte/windows.ps1 | iex
+```
+
+`install_windows.ps1` pide el permiso de Windows (UAC), se relanza elevado y corre el mismo instalador
+gráfico (`install_gui.ps1`, bajado de `main`), que muestra el progreso y al final el ID.
+
+### Otras formas (scripts viejos)
 
 ```powershell
 # Abre PowerShell como administrador y ejecuta:
@@ -230,6 +257,9 @@ rustdesk-installer/
 ├── install_simple.ps1          # Script recomendado (legible)
 ├── install_rustdesk.ps1        # Script completo (opciones avanzadas)
 ├── configure_rustdesk.ps1      # Para reconfigurar después
+├── install_linux.sh            # Instalador para Linux (deb, rpm, Arch)
+├── install_mac.sh              # Instalador para macOS (dmg)
+├── install_windows.ps1         # Arranque por PowerShell: eleva y corre install_gui.ps1
 ├── RustDesk.toml               # Archivo de configuración de ejemplo
 └── .gitignore                  # (será agregado)
 ```
@@ -315,6 +345,6 @@ Para preguntas o problemas, abre un issue en este repositorio.
 
 ---
 
-**Última actualización**: 2026-04-29  
-**Versión**: 1.0  
+**Última actualización**: 2026-12-07  
+**Versión**: 2.2 (Linux y Mac)  
 **Autor**: Mariano Cappucci

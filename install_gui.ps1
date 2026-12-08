@@ -2,12 +2,7 @@
 # INSTALADOR RUSTDESK CON INTERFAZ GRÁFICA
 # NeuroFlow — v2.0
 # ============================================================
-# Compilar como EXE (en PowerShell admin):
-#   Import-Module PS2EXE
-#   Invoke-PS2EXE -InputFile install_gui.ps1 -OutputFile instalar_rustdesk.exe `
-#                 -requireAdmin -NoConsole -Title "Instalador RustDesk - NeuroFlow" `
-#                 -Description "Instala y configura RustDesk automáticamente" `
-#                 -Company "NeuroFlow" -Version "2.0.0.0"
+# Se corre por install_windows.ps1:  irm https://compulibra.com.ar/soporte/windows.ps1 | iex
 # ============================================================
 
 Add-Type -AssemblyName System.Windows.Forms
