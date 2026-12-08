@@ -53,8 +53,11 @@ En **PowerShell** (no hace falta abrirlo como administrador):
 irm https://compulibra.com.ar/soporte/windows.ps1 | iex
 ```
 
-`install_windows.ps1` pide el permiso de Windows (UAC), se relanza elevado y corre el mismo instalador
-gráfico (`install_gui.ps1`, bajado de `main`), que muestra el progreso y al final el ID.
+Todo pasa en la consola, sin ventanas: `install_windows.ps1` pide el permiso de Windows (UAC), corre la
+instalación elevada en segundo plano y la consola va mostrando el avance; al final muestra el **ID**.
+Baja el MSI del último release de `rustdesk/rustdesk`, lo instala en silencio y escribe el servidor, el
+relay y la clave en `RustDesk2.toml` del servicio (LocalService) y del usuario, sin pisar sus otras
+opciones; refuerza con `rustdesk --config`. Si RustDesk ya está instalado, sólo configura y conserva el ID.
 
 ### Otras formas (scripts viejos)
 
@@ -259,7 +262,7 @@ rustdesk-installer/
 ├── configure_rustdesk.ps1      # Para reconfigurar después
 ├── install_linux.sh            # Instalador para Linux (deb, rpm, Arch)
 ├── install_mac.sh              # Instalador para macOS (dmg)
-├── install_windows.ps1         # Arranque por PowerShell: eleva y corre install_gui.ps1
+├── install_windows.ps1         # Windows por PowerShell, todo en consola (sin ventanas)
 ├── RustDesk.toml               # Archivo de configuración de ejemplo
 └── .gitignore                  # (será agregado)
 ```
