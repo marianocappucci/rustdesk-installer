@@ -6,8 +6,7 @@
 #
 # Es un arranque chico: si no corre como administrador, pide el permiso de
 # Windows (UAC) y se vuelve a lanzar elevado; ya con permisos, baja y corre
-# el instalador gráfico de siempre (install_gui.ps1, el mismo que se compila
-# a instalar_rustdesk.exe). Así hay un solo instalador que mantener.
+# el instalador gráfico (install_gui.ps1) desde main.
 
 $URL_ESTE = 'https://compulibra.com.ar/soporte/windows.ps1'
 $URL_GUI  = 'https://raw.githubusercontent.com/marianocappucci/rustdesk-installer/main/install_gui.ps1'
