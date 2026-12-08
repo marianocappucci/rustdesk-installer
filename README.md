@@ -4,7 +4,7 @@ Instalador automatizado de **RustDesk** con configuración personalizada de serv
 
 | Sistema | Cómo |
 |---------|------|
-| Windows | [Un comando en PowerShell](#windows) o [instalar_rustdesk.exe](https://github.com/marianocappucci/rustdesk-installer/releases/latest/download/instalar_rustdesk.exe) |
+| Windows | [Un comando en PowerShell](#windows) |
 | Linux   | [Un comando en la terminal](#linux) |
 | macOS   | [Un comando en la Terminal](#macos) |
 
@@ -54,36 +54,9 @@ irm https://compulibra.com.ar/soporte/windows.ps1 | iex
 ```
 
 `install_windows.ps1` pide el permiso de Windows (UAC), se relanza elevado y corre el mismo instalador
-gráfico que el `.exe` (`install_gui.ps1`, bajado de `main`).
+gráfico (`install_gui.ps1`, bajado de `main`), que muestra el progreso y al final el ID.
 
-## Instalación Rápida
-
-### Opción 1: Descargar y ejecutar (RECOMENDADO)
-
-**[Descargar instalar_rustdesk.exe](https://github.com/marianocappucci/rustdesk-installer/releases/latest/download/instalar_rustdesk.exe)**
-
-**Pasos:**
-1. Descarga el archivo haciendo clic en el enlace de arriba
-2. Doble clic en `instalar_rustdesk.exe`
-3. Acepta la ventana de seguridad de Windows ("¿Permitir cambios?")
-4. Esperá 3-5 minutos mientras se instala
-5. ¡Listo! RustDesk queda instalado y configurado automáticamente
-
----
-
-### Opción 2: Comando PowerShell (alternativa)
-
-```powershell
-irm https://bit.ly/neuroflow_remoto | iex
-```
-
-**Pasos:**
-1. Abre PowerShell como administrador (Windows + X)
-2. Copia el comando anterior
-3. Pégalo y presiona Enter
-4. Espera 3-5 minutos
-
-### Opción 3: Descarga y Ejecuta el Script
+### Otras formas (scripts viejos)
 
 ```powershell
 # Abre PowerShell como administrador y ejecuta:
